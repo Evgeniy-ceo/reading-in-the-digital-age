@@ -4,6 +4,7 @@
    ========================================================= */
 
 :root {
+  color-scheme: only light;
   --ivory: #F3EBDD;
   --paper: #E5D7C2;
   --espresso: #30251F;
@@ -406,4 +407,11 @@ body:hover .ui-bar { opacity: .85; }
 /* phones / touch screens: calmer, lighter animations */
 @media (hover: none), (max-width: 900px) {
   .reveal section.present .kb { animation: none !important; }
+}
+
+/* touch devices: flat, solid backgrounds, no texture overlays (keeps colours exact and fast) */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .grain::after { display: none !important; }
+  .reveal .slides > section.paper { background: #F3EBDD !important; }
+  .s3 .paper-side .inner { background: #EFE5D3 !important; }
 }
