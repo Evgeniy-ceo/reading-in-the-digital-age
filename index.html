@@ -87,10 +87,11 @@
 <!-- ======================= 03 — PRINTED VS E-BOOKS ======================= -->
 <section class="s3" data-presenter="Amina">
   <div class="screen-side"></div>
+  <div class="paper-shadow" id="tornShadow"></div>
   <div class="paper-side"><div class="inner" id="torn"></div></div>
 
-  <div class="ph-pages fadein" style="--d:.1s"><img class="cover-img kb" src="assets/images/s3-pages.jpg" alt="Fanned pages of a printed book"></div>
-  <div class="ph-reader fadein" style="--d:.3s"><img class="cover-img kb" src="assets/images/s3-ereader.jpg" alt="Hands holding an e-reader"></div>
+  <div class="ph-pages fadein" style="--d:.1s"><img class="cover-img" src="assets/images/s3-pages-crop.jpg" alt="Fanned pages of a printed book"></div>
+  <div class="ph-reader fadein" style="--d:.3s"><img class="cover-img" src="assets/images/s3-ereader-crop.jpg" alt="Hands holding an e-reader"></div>
 
   <div class="folio" style="left:430px; right:440px;"><span><b>03</b> / 08 — Amina</span><span class="rule"></span><span style="color:var(--ivory)">Paper &amp; Screen</span></div>
 
@@ -365,6 +366,7 @@
     }
     pts.push(bottom + 'px 1080px', '0px 1080px');
     el.style.clipPath = 'polygon(' + pts.join(',') + ')';
+    const sh = document.getElementById('tornShadow'); if (sh) sh.style.clipPath = el.style.clipPath;
   })();
 
   Reveal.initialize({
