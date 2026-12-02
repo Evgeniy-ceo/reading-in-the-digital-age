@@ -1,0 +1,415 @@
+/* =========================================================
+   READING IN THE DIGITAL AGE — editorial deck stylesheet
+   Canvas: 1920 × 1080 (16:9), scaled by Reveal.js
+   ========================================================= */
+
+:root {
+  --ivory: #F3EBDD;
+  --paper: #E5D7C2;
+  --espresso: #30251F;
+  --burgundy: #713B43;
+  --olive: #77765B;
+  --charcoal: #373532;
+
+  --serif: 'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;
+  --sans: 'Manrope', 'DM Sans', 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+
+  --ease: cubic-bezier(.2, .7, .15, 1);
+}
+
+html, body, .reveal-viewport { background: #1d1714; }
+
+.reveal {
+  font-family: var(--sans);
+  color: var(--espresso);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.reveal .slides { text-align: left; }
+.reveal .slides > section {
+  width: 1920px; height: 1080px;
+  padding: 0; margin: 0;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.reveal .slides > section * { box-sizing: border-box; }
+.reveal p, .reveal h1, .reveal h2, .reveal h3, .reveal ul, .reveal li { margin: 0; padding: 0; }
+.reveal ul { list-style: none; }
+
+/* ---------- paper texture + grain ---------- */
+.paper::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url(../images/tex-paper.jpg) center / cover;
+  opacity: .16; mix-blend-mode: multiply;
+}
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.19  0 0 0 0 0.15  0 0 0 0 0.12  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: .22; mix-blend-mode: multiply;
+}
+.dark.grain::after { mix-blend-mode: overlay; opacity: .35; }
+
+.layer { position: absolute; z-index: 2; }
+.fill { position: absolute; inset: 0; }
+.cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- running folio (magazine header) ---------- */
+.folio {
+  position: absolute; z-index: 30; top: 52px; left: 96px; right: 96px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 17px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--espresso); opacity: .78;
+}
+.folio .rule { flex: 1; height: 1px; background: currentColor; opacity: .35; margin: 0 28px; }
+.folio b { font-weight: 500; color: var(--burgundy); }
+.dark .folio, .folio.light { color: var(--ivory); }
+.dark .folio b, .folio.light b { color: var(--paper); }
+
+.page-no {
+  position: absolute; z-index: 30; bottom: 48px; right: 96px;
+  font-family: var(--mono); font-size: 17px; letter-spacing: .14em; color: var(--espresso); opacity: .7;
+}
+.dark .page-no, .page-no.light { color: var(--ivory); }
+
+/* ---------- typography ---------- */
+.kicker {
+  font-family: var(--mono); font-size: 19px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--burgundy);
+}
+.dark .kicker { color: var(--paper); }
+.display {
+  font-family: var(--serif); font-weight: 500; line-height: .9; letter-spacing: -.015em;
+  color: var(--espresso);
+}
+.display em, .serif-em { font-style: italic; font-weight: 400; color: var(--burgundy); }
+.dark .display { color: var(--ivory); }
+.dark .display em { color: var(--paper); }
+.lede { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1.2; }
+.body { font-size: 27px; line-height: 1.45; }
+.caps-label {
+  font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: .2em; text-transform: uppercase;
+}
+.mono { font-family: var(--mono); }
+.hair { height: 1px; background: currentColor; opacity: .3; }
+
+/* pro / con lists */
+.pc-head {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--mono); font-size: 18px; letter-spacing: .18em; text-transform: uppercase;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid currentColor;
+}
+.pc-head .sym { font-family: var(--serif); font-size: 34px; line-height: 0; letter-spacing: 0; }
+.pc li { position: relative; font-size: 27px; line-height: 1.32; padding-left: 30px; margin-bottom: 16px; }
+.pc li::before {
+  content: ""; position: absolute; left: 0; top: .62em; width: 14px; height: 1px; background: currentColor; opacity: .7;
+}
+
+/* ---------- entrance animation ---------- */
+.rise { opacity: 0; transform: translateY(26px); }
+.fadein { opacity: 0; }
+.wipe { clip-path: inset(0 100% 0 0); }
+.reveal section.present .rise { animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
+.reveal section.present .fadein { animation: fadeIn 1.4s ease both; animation-delay: var(--d, 0s); }
+.reveal section.present .wipe { animation: wipe 1.3s var(--ease) both; animation-delay: var(--d, 0s); }
+.reveal section.present .kb { animation: kenburns 22s ease-out both; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes kenburns { from { transform: scale(1.07); } to { transform: scale(1); } }
+
+/* print / pdf: everything visible, no motion */
+html.print-pdf .rise, html.print-pdf .fadein, html.print-pdf .wipe { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
+html.print-pdf .kb { animation: none !important; transform: none !important; }
+html.print-pdf video { display: none !important; }
+html.print-pdf .ui-bar { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .fadein, .wipe { opacity: 1; transform: none; clip-path: none; }
+  .reveal section.present .rise, .reveal section.present .fadein, .reveal section.present .wipe, .reveal section.present .kb { animation: none; }
+}
+
+/* ---------- Reveal chrome ---------- */
+.reveal .progress { height: 4px; color: var(--burgundy); background: rgba(48, 37, 31, .25); z-index: 50; }
+.reveal .progress span { background: var(--burgundy); }
+.reveal .controls { color: var(--paper); bottom: 20px; right: 22px; }
+.reveal .slide-number { display: none; }
+
+.ui-bar {
+  position: fixed; left: 18px; bottom: 16px; z-index: 60; display: flex; gap: 8px;
+  opacity: .0; transition: opacity .4s;
+}
+body:hover .ui-bar { opacity: .85; }
+.ui-bar button {
+  font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ivory); background: rgba(48, 37, 31, .78); border: 1px solid rgba(243, 235, 221, .3);
+  padding: 9px 12px; cursor: pointer; border-radius: 2px;
+}
+.ui-bar button:hover { background: var(--burgundy); }
+.ui-bar kbd { font: inherit; opacity: .6; margin-left: 6px; }
+
+/* =========================================================
+   SLIDE 01 — COVER
+   ========================================================= */
+.s1 { background: var(--espresso) !important; }
+.s1 .photo { position: absolute; inset: 0; z-index: 0; }
+.s1 .photo img { object-position: 62% 40%; filter: sepia(.28) saturate(.82) contrast(1.04) brightness(.92); }
+.s1 .shade {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(36,27,22,.96) 0%, rgba(36,27,22,.9) 30%, rgba(36,27,22,.55) 50%, rgba(36,27,22,.05) 72%),
+    linear-gradient(0deg, rgba(36,27,22,.75) 0%, rgba(36,27,22,0) 30%);
+}
+.s1 .masthead {
+  position: absolute; z-index: 5; top: 52px; left: 96px; right: 96px;
+  display: flex; justify-content: space-between; align-items: baseline; color: var(--ivory);
+  font-family: var(--mono); font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
+  padding-bottom: 20px; border-bottom: 1px solid rgba(243,235,221,.35);
+}
+.s1 .masthead .brand { font-family: var(--serif); font-size: 34px; letter-spacing: .32em; font-weight: 500; }
+.s1 .title {
+  position: absolute; z-index: 5; left: 90px; top: 196px;
+  font-family: var(--serif); font-weight: 500; color: var(--ivory);
+  font-size: 196px; line-height: .84; letter-spacing: -.02em; text-transform: uppercase;
+}
+.s1 .title .ln { display: block; }
+.s1 .title .it { font-style: italic; text-transform: none; font-weight: 400; color: var(--paper); font-size: 150px; letter-spacing: 0; padding-left: 8px; }
+.s1 .sub {
+  position: absolute; z-index: 5; left: 96px; top: 760px; color: var(--ivory);
+  display: flex; align-items: center; gap: 28px;
+}
+.s1 .sub .bar { width: 84px; height: 2px; background: var(--burgundy); box-shadow: 0 0 0 1px rgba(243,235,221,.0); }
+.s1 .sub p { font-family: var(--serif); font-style: italic; font-size: 58px; line-height: 1; }
+.s1 .tagline { position: absolute; z-index: 5; left: 96px; top: 860px; width: 640px; color: rgba(243,235,221,.82); font-size: 25px; line-height: 1.45; }
+.s1 .credits {
+  position: absolute; z-index: 5; left: 96px; right: 96px; bottom: 50px;
+  display: flex; justify-content: space-between; color: rgba(243,235,221,.78);
+  font-family: var(--mono); font-size: 17px; letter-spacing: .18em; text-transform: uppercase;
+}
+.s1 .vert {
+  position: absolute; z-index: 5; right: 56px; top: 50%; transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl; color: rgba(243,235,221,.75);
+  font-family: var(--mono); font-size: 15px; letter-spacing: .3em; text-transform: uppercase;
+}
+.s1 .issue {
+  position: absolute; z-index: 5; right: 120px; bottom: 120px; text-align: right; color: var(--ivory);
+}
+.s1 .issue .n { font-family: var(--serif); font-style: italic; font-size: 120px; line-height: .8; color: var(--paper); }
+.s1 .issue .l { font-family: var(--mono); font-size: 15px; letter-spacing: .24em; text-transform: uppercase; opacity: .8; margin-top: 10px; }
+
+/* =========================================================
+   SLIDE 02 — FOUR WAYS
+   ========================================================= */
+.s2 .head { left: 96px; top: 150px; width: 820px; }
+.s2 .head .display { font-size: 124px; margin-top: 22px; }
+.s2 .head .lede { margin-top: 26px; font-size: 36px; color: var(--charcoal); }
+.s2 figure { position: absolute; z-index: 2; margin: 0; overflow: hidden; }
+.s2 figure img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.18) saturate(.85); }
+.s2 .cap { position: absolute; z-index: 3; }
+.s2 .cap .num { font-family: var(--serif); font-style: italic; font-size: 50px; line-height: .8; color: var(--burgundy); }
+.s2 .cap h3 { font-family: var(--sans); font-weight: 700; font-size: 22px; letter-spacing: .2em; margin-top: 12px; color: var(--espresso); }
+.s2 .cap p { font-size: 23px; line-height: 1.35; margin-top: 6px; color: var(--charcoal); }
+.s2 .f1 { left: 96px; top: 690px; width: 560px; height: 300px; }
+.s2 .c1 { left: 690px; top: 760px; width: 230px; }
+.s2 .f2 { left: 960px; top: 150px; width: 390px; height: 560px; }
+.s2 .c2 { left: 960px; top: 740px; width: 390px; }
+.s2 .f3 { left: 1390px; top: 150px; width: 434px; height: 250px; }
+.s2 .c3 { left: 1390px; top: 424px; width: 434px; }
+.s2 .f4 { left: 1390px; top: 572px; width: 434px; height: 240px; }
+.s2 .c4 { left: 1390px; top: 836px; width: 434px; }
+.s2 .tag {
+  position: absolute; z-index: 4; font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--ivory); color: var(--espresso); padding: 6px 9px;
+}
+
+/* =========================================================
+   SLIDE 03 — PRINTED VS E-BOOKS
+   ========================================================= */
+.s3 { background: var(--charcoal) !important; }
+.s3 .screen-side { position: absolute; inset: 0; z-index: 0; background: #2c2a28; }
+.s3 .screen-side::after { /* faint scanline / e-ink texture */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px);
+}
+.s3 .paper-side { position: absolute; inset: 0; z-index: 1; filter: drop-shadow(14px 0 22px rgba(0,0,0,.35)); }
+.s3 .paper-side .inner { position: absolute; inset: 0; background: var(--ivory); }
+.s3 .paper-side .inner::before {
+  content: ""; position: absolute; inset: 0; background: url(../images/tex-paper.jpg) center / cover; opacity: .28; mix-blend-mode: multiply;
+}
+.s3 .ph-pages { position: absolute; z-index: 2; left: 0; top: 0; width: 360px; height: 1080px; overflow: hidden; }
+.s3 .ph-pages img { object-position: 30% 50%; filter: sepia(.22) saturate(.9); }
+.s3 .ph-reader { position: absolute; z-index: 2; right: 0; top: 0; width: 380px; height: 1080px; overflow: hidden; }
+.s3 .ph-reader img { object-position: 42% 50%; filter: grayscale(.35) contrast(1.05) brightness(.9); }
+
+.s3 .col { position: absolute; z-index: 3; top: 170px; }
+.s3 .col-print { left: 430px; width: 500px; color: var(--espresso); }
+.s3 .col-ebook { left: 1060px; width: 450px; color: var(--ivory); }
+.s3 .col .display { font-size: 104px; line-height: .86; }
+.s3 .col-ebook .display { color: var(--ivory); padding-top: .86em; }
+.s3 .col-ebook .display em { color: #d9b8a4; }
+.s3 .col .kicker { margin-bottom: 18px; }
+.s3 .col-ebook .kicker { color: #b9b4aa; }
+.s3 .lists { margin-top: 46px; display: grid; gap: 34px; }
+.s3 .col-print .pc-head { color: var(--burgundy); }
+.s3 .col-print .pc-head.minus { color: var(--olive); }
+.s3 .col-ebook .pc-head { color: var(--paper); }
+.s3 .col-ebook .pc-head.minus { color: #a9a88f; }
+.s3 .col-ebook .pc li { color: rgba(243,235,221,.92); }
+.s3 .vs {
+  position: absolute; z-index: 6; left: 922px; top: 880px; width: 140px; height: 140px; border-radius: 50%;
+  background: var(--burgundy); color: var(--ivory); display: grid; place-items: center;
+  font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; padding-bottom: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.s3 .folio { color: var(--espresso); }
+.s3 .side-label {
+  position: absolute; z-index: 6; bottom: 46px; font-family: var(--mono); font-size: 15px; letter-spacing: .24em; text-transform: uppercase;
+}
+.s3 .side-label.l { left: 430px; color: var(--espresso); opacity: .7; }
+.s3 .side-label.r { left: 1060px; color: var(--ivory); opacity: .65; }
+
+/* =========================================================
+   SLIDE 04 — AUDIOBOOKS & ONLINE
+   ========================================================= */
+.s4 .ph-listen { position: absolute; z-index: 2; left: 0; top: 0; width: 600px; height: 1080px; overflow: hidden; }
+.s4 .ph-listen img { object-position: 58% 50%; filter: sepia(.25) saturate(.8) contrast(1.02); }
+.s4 .ph-online { position: absolute; z-index: 2; left: 1268px; top: 128px; width: 556px; height: 372px; overflow: hidden; }
+.s4 .ph-online img { object-position: 50% 45%; filter: sepia(.2) saturate(.85); }
+.s4 .title { left: 680px; top: 128px; width: 560px; }
+.s4 .title .display { font-size: 86px; line-height: .9; white-space: nowrap; }
+.s4 .title .display .amp { font-style: italic; color: var(--burgundy); font-weight: 400; }
+.s4 .block { position: absolute; z-index: 3; }
+.s4 .block h3 {
+  font-family: var(--serif); font-weight: 600; font-size: 46px; line-height: 1; margin-bottom: 26px; display: flex; align-items: baseline; gap: 16px;
+}
+.s4 .block h3 .n { font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: .16em; color: var(--burgundy); }
+.s4 .b-audio { left: 680px; top: 400px; width: 540px; }
+.s4 .b-online { left: 1268px; top: 545px; width: 556px; }
+.s4 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.s4 .pc li { font-size: 23px; padding-left: 24px; margin-bottom: 12px; }
+.s4 .pc-head { font-size: 15px; padding-bottom: 10px; margin-bottom: 14px; }
+.s4 .b-audio .pc li { font-size: 25px; }
+.s4 .b-audio .grp + .grp { margin-top: 26px; }
+.s4 .pc-head.plus { color: var(--burgundy); }
+.s4 .pc-head.minus { color: var(--olive); }
+.s4 .ph-caption {
+  position: absolute; z-index: 4; left: 40px; bottom: 44px; color: var(--ivory);
+  font-family: var(--mono); font-size: 15px; letter-spacing: .22em; text-transform: uppercase;
+}
+.s4 .pull {
+  position: absolute; z-index: 4; left: 40px; top: 820px; width: 420px; color: var(--ivory);
+  font-family: var(--serif); font-style: italic; font-size: 52px; line-height: 1; text-shadow: 0 2px 20px rgba(0,0,0,.35);
+}
+
+/* =========================================================
+   SLIDE 05 — YOUNG READERS (dark)
+   ========================================================= */
+.s5 { background: var(--espresso) !important; color: var(--ivory); }
+.s5 .title { left: 96px; top: 150px; width: 840px; }
+.s5 .title .display { font-size: 116px; line-height: .88; }
+.s5 .list { left: 96px; top: 560px; width: 820px; }
+.s5 .list li {
+  display: grid; grid-template-columns: 70px 1fr; align-items: baseline;
+  padding: 17px 0; border-top: 1px solid rgba(243,235,221,.2); font-size: 28px; line-height: 1.3; color: rgba(243,235,221,.94);
+}
+.s5 .list li:last-child { border-bottom: 1px solid rgba(243,235,221,.2); }
+.s5 .list li .n { font-family: var(--mono); font-size: 17px; letter-spacing: .1em; color: #c89aa0; }
+.s5 .list li.key { color: var(--ivory); }
+.s5 .list li.key span:last-child { font-family: var(--serif); font-style: italic; font-size: 36px; color: var(--paper); }
+.s5 .ph { position: absolute; z-index: 2; overflow: hidden; }
+.s5 .ph img { filter: sepia(.25) saturate(.8) brightness(.95); }
+.s5 .p1 { left: 1000px; top: 128px; width: 420px; height: 640px; }
+.s5 .p1 img { object-position: 50% 60%; }
+.s5 .p2 { left: 1450px; top: 128px; width: 374px; height: 300px; }
+.s5 .p3 { left: 1450px; top: 458px; width: 374px; height: 310px; }
+.s5 .p3 img { object-position: 45% 50%; }
+.s5 .phcap {
+  position: absolute; z-index: 3; font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ivory); background: rgba(48,37,31,.82); padding: 6px 10px;
+}
+.s5 .scale { left: 1000px; top: 812px; width: 824px; }
+.s5 .scale .lbl { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: rgba(243,235,221,.7); }
+.s5 .scale .track { position: relative; height: 112px; margin-top: 12px; }
+.s5 .scale .line { position: absolute; left: 0; right: 0; top: 54px; height: 2px; background: linear-gradient(90deg, #c89aa0, var(--paper)); opacity: .7; }
+.s5 .scale .dot { position: absolute; top: 46px; width: 18px; height: 18px; border-radius: 50%; background: var(--ivory); border: 3px solid var(--espresso); box-shadow: 0 0 0 2px var(--paper); transform: translateX(-50%); }
+.s5 .scale .dl { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 19px; font-weight: 600; color: var(--ivory); }
+.s5 .scale .dl.up { top: 0; }
+.s5 .scale .dl.down { top: 82px; }
+.s5 .scale .note { margin-top: 2px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: rgba(243,235,221,.5); text-transform: uppercase; }
+
+/* =========================================================
+   SLIDE 06 — WHY READING MATTERS (video)
+   ========================================================= */
+.s6 { background: var(--espresso) !important; color: var(--ivory); }
+.media { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; }
+.media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s6 .media video { filter: sepia(.3) saturate(.9) brightness(.9); }
+.s6 .veil {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(36,27,22,.88) 0%, rgba(36,27,22,.55) 38%, rgba(36,27,22,.86) 62%, rgba(36,27,22,.97) 100%);
+}
+.s6 .title { left: 96px; top: 150px; width: 1300px; }
+.s6 .title .display { font-size: 136px; line-height: .86; }
+.s6 .grid { left: 96px; right: 96px; top: 660px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px; }
+.s6 .item .num {
+  font-family: var(--serif); font-weight: 500; font-size: 150px; line-height: .78;
+  color: transparent; -webkit-text-stroke: 1.5px var(--paper);
+}
+.s6 .item h3 { font-family: var(--sans); font-weight: 700; font-size: 24px; letter-spacing: .22em; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(243,235,221,.4); color: var(--ivory); }
+.s6 .item p { font-size: 25px; line-height: 1.42; margin-top: 14px; color: rgba(243,235,221,.88); }
+.s6 .item:nth-child(even) { margin-top: 0; }
+.s6 .side {
+  position: absolute; z-index: 3; right: 96px; top: 168px; width: 440px; text-align: right;
+  font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1.2; color: var(--paper);
+}
+
+/* =========================================================
+   SLIDE 07 — UNIVERSITIES (contents page)
+   ========================================================= */
+.s7 .ph-room { position: absolute; z-index: 2; left: 0; top: 0; width: 820px; height: 1080px; overflow: hidden; }
+.s7 .ph-room img { object-position: 50% 50%; filter: sepia(.2) saturate(.85); }
+.s7 .ph-nook { position: absolute; z-index: 4; left: 610px; top: 690px; width: 340px; height: 260px; overflow: hidden; border: 10px solid var(--ivory); box-shadow: 0 18px 40px rgba(48,37,31,.28); }
+.s7 .ph-nook img { filter: sepia(.2) saturate(.85); }
+.s7 .room-cap { position: absolute; z-index: 4; left: 48px; bottom: 46px; color: var(--ivory); font-family: var(--mono); font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+.s7 .title { left: 1010px; top: 140px; width: 820px; }
+.s7 .title .display { font-size: 88px; line-height: .9; }
+.s7 .ideas { left: 1010px; top: 420px; width: 814px; }
+.s7 .ideas li {
+  display: grid; grid-template-columns: 82px 1fr; column-gap: 10px; align-items: baseline;
+  padding: 15px 0 16px; border-top: 1px solid rgba(48,37,31,.25);
+}
+.s7 .ideas li:last-child { border-bottom: 1px solid rgba(48,37,31,.25); }
+.s7 .ideas .n { font-family: var(--serif); font-style: italic; font-size: 46px; line-height: .8; color: var(--burgundy); }
+.s7 .ideas h3 { font-family: var(--sans); font-weight: 700; font-size: 21px; letter-spacing: .2em; color: var(--espresso); }
+.s7 .ideas p { font-size: 24px; line-height: 1.35; color: var(--charcoal); margin-top: 6px; }
+
+/* =========================================================
+   SLIDE 08 — FINALE (video)
+   ========================================================= */
+.s8 { background: var(--espresso) !important; color: var(--ivory); }
+.s8 .media video { filter: sepia(.55) saturate(.8) brightness(.75) contrast(1.05); }
+.s8 .veil {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(120% 90% at 30% 45%, rgba(36,27,22,.62) 0%, rgba(36,27,22,.9) 70%),
+    linear-gradient(90deg, rgba(113,59,67,.28), rgba(36,27,22,0) 60%);
+}
+.s8 .kick { left: 96px; top: 150px; }
+.s8 .quote { left: 196px; top: 230px; width: 1500px; }
+.s8 .quote .mark { position: absolute; left: -110px; top: -70px; font-family: var(--serif); font-size: 300px; line-height: 1; color: var(--burgundy); opacity: .9; }
+.s8 .quote p { position: relative; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 118px; line-height: .98; letter-spacing: -.01em; color: var(--ivory); }
+.s8 .quote p strong { font-style: normal; font-weight: 500; color: var(--paper); }
+.s8 .points { left: 96px; right: 96px; top: 690px; display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr; gap: 40px; }
+.s8 .points li { border-top: 1px solid rgba(243,235,221,.38); padding-top: 18px; font-size: 25px; line-height: 1.38; color: rgba(243,235,221,.9); }
+.s8 .points li .n { display: block; font-family: var(--mono); font-size: 14px; letter-spacing: .2em; color: #c89aa0; margin-bottom: 10px; }
+.s8 .thanks {
+  left: 96px; right: 96px; bottom: 62px; display: flex; align-items: flex-end; justify-content: space-between;
+  border-top: 1px solid rgba(243,235,221,.38); padding-top: 26px;
+}
+.s8 .thanks .t { font-family: var(--serif); font-weight: 500; font-size: 58px; letter-spacing: .06em; text-transform: uppercase; color: var(--ivory); line-height: 1; }
+.s8 .thanks .names { font-family: var(--mono); font-size: 16px; letter-spacing: .2em; text-transform: uppercase; color: rgba(243,235,221,.72); text-align: right; line-height: 1.7; }
+
+.s2 .index { display: flex; gap: 0; margin-top: 44px; width: 560px; font-family: var(--mono); font-size: 16px; letter-spacing: .22em; text-transform: uppercase; color: var(--olive); }
+.s2 .index span { flex: 1; padding-top: 12px; border-top: 1px solid rgba(48,37,31,.3); }
+.s2 .index span + span { margin-left: 14px; }
+.s6 .item .num { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
